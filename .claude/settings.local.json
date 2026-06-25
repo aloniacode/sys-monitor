@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init *)",
+      "Bash(cargo build *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(cargo update *)",
+      "Bash(cargo tree *)",
+      "Bash(cargo check *)",
+      "Bash(dir target\\\\release\\\\sys-monitor.exe)",
+      "Bash(taskkill /f /im sys-monitor.exe)",
+      "Bash(cmd //c \"taskkill /f /im sys-monitor.exe 2>nul & exit 0\")",
+      "Bash(powershell -Command \"Stop-Process -Name sys-monitor -Force -ErrorAction SilentlyContinue; Start-Sleep 2\")",
+      "Bash(powershell -Command \"Stop-Process -Name sys-monitor -Force -ErrorAction SilentlyContinue; Start-Sleep 1\")"
+    ]
+  }
+}
