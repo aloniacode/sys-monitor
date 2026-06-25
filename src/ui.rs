@@ -110,6 +110,7 @@ impl FloatingApp {
                 }
                 if ui.button("保存").clicked() {
                     let _ = self.config.save();
+                    self.settings_open = false;
                 }
                 if ui.button("关闭").clicked() {
                     self.settings_open = false;
@@ -191,7 +192,9 @@ impl eframe::App for FloatingApp {
             w
         };
         let margin = 6.0;
-        let desired_w = total_text_width + close_size + margin * 2.0 + 12.0;
+        let label_padding = 60.0; // egui label padding + spacing between items
+        let desired_w = (total_text_width + close_size + margin * 2.0 + label_padding)
+            .max(800.0);
         let desired_h = (font_size + 8.0).max(30.0);
         let desired = egui::vec2(desired_w, desired_h);
 
@@ -317,7 +320,7 @@ impl eframe::App for FloatingApp {
 }
 
 fn text_width(ctx: &egui::Context, text: &str, font: egui::FontId) -> f32 {
-    ctx.fonts(|f| f.layout(text.to_string(), font, egui::Color32::WHITE, f32::MAX).rect.width())
+    ctx.fonts(|f| f.layout(text.to_string(), font, egui::Color32::WHITE, 10000.0).rect.width())
 }
 
 fn build_metrics_lines(snap: &MetricsSnapshot) -> Vec<String> {

@@ -8,7 +8,11 @@ mod ui;
 mod window;
 
 fn load_cjk_font(ctx: &egui::Context) {
+    // Try TTF fonts first (better egui compatibility), then fall back to TTC
     let cjk_font_paths = [
+        "C:\\Windows\\Fonts\\simhei.ttf",
+        "C:\\Windows\\Fonts\\simkai.ttf",
+        "C:\\Windows\\Fonts\\Deng.ttf",
         "C:\\Windows\\Fonts\\msyh.ttc",
         "C:\\Windows\\Fonts\\simsun.ttc",
     ];
